@@ -63,8 +63,10 @@ function inspectCompatibility(){
   .filter(name=>/^i18n-[^/]+\.js$/i.test(name)))];
  const expected=EXPECTED_I18N.every(name=>names.includes(name));
  if(expected)return{status:"compatible",label:"Совместимость: текущая версия поддерживается."};
- if(names.length>=2||document.readyState==="complete")
+ if(names.length>=2||(document.readyState==="complete"&&names.length>0))
   return{status:"changed",label:"Обнаружены новые языковые файлы Flydigi. Включён резервный перевод; может потребоваться обновление расширения."};
+ if(document.readyState==="complete")
+  return{status:"unknown",label:"Не удалось определить языковые файлы сайта. Проверьте работу переводов."};
  return{status:"checking",label:"Совместимость: проверка языковых файлов…"};
 }
 let compatibility=inspectCompatibility();
