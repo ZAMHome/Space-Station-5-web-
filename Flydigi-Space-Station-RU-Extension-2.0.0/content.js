@@ -87,7 +87,7 @@ const TEXT_RU={
 "This feature is provided by the local Engine inside the desktop app, which a browser cannot start. Please use the desktop app.":"Эта функция работает через локальный движок Engine в приложении для ПК, который невозможно запустить из браузера. Пожалуйста, используйте приложение для ПК.",
 "Download the desktop app":"Скачать приложение для ПК",
 "未连接!":"Не подключено!","未连接！":"Не подключено!","未连接":"Не подключено",
-"删除":"Удалить","连接引导":"Как подключить","Connection Guide":"Как подключить",
+"删除":"Удалить","连接引导":"Как подключить","Connection Guide":"Как подключить","网页版尚未开放，请使用桌面版":"Веб-версия пока недоступна. Используйте приложение для ПК.",
 "Not connected":"Не подключено",
 "Firmware updates are available in the desktop app only.":"Обновление прошивки доступно только в приложении для ПК.",
 "firmware.components.summary":"Версии прошивок компонентов",
@@ -206,12 +206,20 @@ function state(){
    localStorage.setItem(MODE,mode);
   }
   if(mode==="auto"){
+   const appLanguage=normalizeLanguage(localStorage.getItem(KEY));
+   if(appLanguage&&appLanguage!=="ru"){
+    mode="manual";
+    localStorage.setItem(MODE,"manual");
+    setTimeout(()=>location.reload(),0);
+   }
+  }
+  if(mode==="auto"){
    language=detected;
    if(detected==="ru")localStorage.setItem(KEY,"ru");
    else localStorage.removeItem(KEY);
    localStorage.removeItem(ORIGINAL);
   }else{
-   language=localStorage.getItem(KEY)||detected;
+   language=normalizeLanguage(localStorage.getItem(KEY))||detected;
    original=localStorage.getItem(ORIGINAL)||(language==="ru"?"en":language);
   }
  }catch{}
