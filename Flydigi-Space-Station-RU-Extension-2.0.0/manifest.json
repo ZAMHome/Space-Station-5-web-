@@ -1,13 +1,14 @@
 {
   "manifest_version": 3,
   "name": "Flydigi Space Station 5 — Русская локализация",
-  "version": "2.1.0",
-  "description": "Русская локализация Flydigi Space Station 5 с проверкой совместимости и резервным переводом.",
+  "version": "2.2.0",
+  "description": "Русская локализация Flydigi Space Station 5 и Flydigi Keyboard с проверкой совместимости и резервным переводом.",
   "permissions": [
     "declarativeNetRequestWithHostAccess"
   ],
   "host_permissions": [
-    "https://space_station.flydigi.com/*"
+    "https://space_station.flydigi.com/*",
+    "https://keyboard.flydigi.com/*"
   ],
   "declarative_net_request": {
     "rule_resources": [
@@ -22,17 +23,20 @@
     {
       "resources": [
         "patched/i18n-runtime.js",
-        "patched/i18n-controller.js"
+        "patched/i18n-controller.js",
+        "patched/keyboard-index.js"
       ],
       "matches": [
-        "https://space_station.flydigi.com/*"
+        "https://space_station.flydigi.com/*",
+        "https://keyboard.flydigi.com/*"
       ]
     }
   ],
   "content_scripts": [
     {
       "matches": [
-        "https://space_station.flydigi.com/*"
+        "https://space_station.flydigi.com/*",
+        "https://keyboard.flydigi.com/*"
       ],
       "js": [
         "content.js"
