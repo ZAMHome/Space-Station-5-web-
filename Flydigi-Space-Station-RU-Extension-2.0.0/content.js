@@ -7,6 +7,7 @@ if(!keyboardSite&&!spaceStationSite)return;
 
 const KEY=keyboardSite?"keyboard.standalone.locale":"flydigi.web.language";
 const ORIGINAL=keyboardSite?"flydigi:display-language:original:keyboard":"flydigi.web.language.original.ru-extension";
+const MODE=keyboardSite?"flydigi:display-language:mode:keyboard":"flydigi.web.language.mode.ru-extension";
 const SUPPORTED=["en","zh-Hans","zh-Hant","ko","pt","es","ru","ja","pol"];
 const EXPECTED_I18N=["i18n-UzTGDV__.js","i18n-BzR3bFg_.js"];
 const EXPECTED_KEYBOARD=["index-BBTFRQvA.js"];
@@ -128,13 +129,19 @@ const TEXT_RU={
  TEXT_RU["When you have other issues related to complaints, suggestions, or feedback, please contact us via"]="По вопросам, жалобам, предложениям и отзывам обращайтесь к нам по адресу";
 
 const ATTRS=["title","aria-label","placeholder","alt"];
-function browserLanguage(){
- const raw=(navigator.language||"en").replaceAll("_","-").toLowerCase();
+function normalizeLanguage(value){
+ const raw=String(value||"").replaceAll("_","-").toLowerCase();
  if(raw==="zh"||raw==="zh-cn"||raw==="zh-sg"||raw.startsWith("zh-hans"))return"zh-Hans";
  if(raw==="zh-tw"||raw==="zh-hk"||raw==="zh-mo"||raw.startsWith("zh-hant"))return"zh-Hant";
  if(raw==="pl"||raw.startsWith("pl-")||raw==="pol")return"pol";
  const base=raw.split("-")[0];
- return SUPPORTED.includes(base)?base:"en";
+ return SUPPORTED.includes(base)?base:null;
+}
+function browserLanguage(){
+ const candidates=[...(Array.isArray(navigator.languages)?navigator.languages:[]),navigator.language];
+ try{candidates.push(Intl.DateTimeFormat().resolvedOptions().locale);}catch{}
+ const normalized=candidates.map(normalizeLanguage).filter(Boolean);
+ return normalized.includes("ru")?"ru":normalized[0]||"en";
 }
 function inspectCompatibility(){
  const names=[...new Set(performance.getEntriesByType("resource").map(entry=>{
@@ -149,15 +156,29 @@ function inspectCompatibility(){
 }
 let compatibility=inspectCompatibility();
 function state(){
- let language=browserLanguage(),original=language;
+ const detected=browserLanguage();
+ let language=detected,original=detected,mode="auto";
  try{
-  language=localStorage.getItem(KEY)||language;
-  original=localStorage.getItem(ORIGINAL)||(language==="ru"?"en":language);
+  mode=localStorage.getItem(MODE)||"";
+  if(!mode){
+   const legacyLanguage=localStorage.getItem(KEY);
+   const legacyOriginal=localStorage.getItem(ORIGINAL);
+   mode=legacyOriginal||(legacyLanguage&&legacyLanguage!=="ru")?"manual":"auto";
+   localStorage.setItem(MODE,mode);
+  }
+  if(mode==="auto"){
+   language=detected;
+   if(detected==="ru")localStorage.setItem(KEY,"ru");
+   else localStorage.removeItem(KEY);
+   localStorage.removeItem(ORIGINAL);
+  }else{
+   language=localStorage.getItem(KEY)||detected;
+   original=localStorage.getItem(ORIGINAL)||(language==="ru"?"en":language);
+  }
  }catch{}
  compatibility=inspectCompatibility();
- return{language,original,russian:language==="ru",site:keyboardSite?"keyboard":"space-station",compatibility};
+ return{language,original,russian:language==="ru",mode,site:keyboardSite?"keyboard":"space-station",compatibility};
 }
-try{if(!localStorage.getItem(KEY)&&browserLanguage()==="ru")localStorage.setItem(KEY,"ru");}catch{}
 
 chrome.runtime.onMessage.addListener((message,_sender,sendResponse)=>{
  if(!message||!["get-state","toggle"].includes(message.type))return;
@@ -167,8 +188,10 @@ chrome.runtime.onMessage.addListener((message,_sender,sendResponse)=>{
   if(current.russian){
    const restore=localStorage.getItem(ORIGINAL)||current.original||"en";
    localStorage.setItem(KEY,restore);localStorage.removeItem(ORIGINAL);
+   localStorage.setItem(MODE,"manual");
   }else{
    localStorage.setItem(ORIGINAL,current.language);localStorage.setItem(KEY,"ru");
+   localStorage.setItem(MODE,"manual");
   }
   sendResponse({ok:true,...state()});
   setTimeout(()=>location.reload(),80);
