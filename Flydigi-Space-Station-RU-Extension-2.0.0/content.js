@@ -1,11 +1,15 @@
 (()=>{
 "use strict";
-if(location.hostname!=="space_station.flydigi.com")return;
+const host=location.hostname;
+const keyboardSite=host==="keyboard.flydigi.com";
+const spaceStationSite=host==="space_station.flydigi.com";
+if(!keyboardSite&&!spaceStationSite)return;
 
-const KEY="flydigi.web.language";
-const ORIGINAL="flydigi.web.language.original.ru-extension";
+const KEY=keyboardSite?"keyboard.standalone.locale":"flydigi.web.language";
+const ORIGINAL=keyboardSite?"flydigi:display-language:original:keyboard":"flydigi.web.language.original.ru-extension";
 const SUPPORTED=["en","zh-Hans","zh-Hant","ko","pt","es","ru","ja","pol"];
 const EXPECTED_I18N=["i18n-UzTGDV__.js","i18n-BzR3bFg_.js"];
+const EXPECTED_KEYBOARD=["index-BBTFRQvA.js"];
 const TEXT_RU={
 "Welcome to Flydigi Space Station!":"Добро пожаловать в Flydigi Space Station!",
 "Welcome to Flydigi Space Station":"Добро пожаловать в Flydigi Space Station!",
@@ -48,7 +52,6 @@ const TEXT_RU={
 "firmware.components.main":"Прошивка основного контроллера"
 };
 const ATTRS=["title","aria-label","placeholder","alt"];
-
 function browserLanguage(){
  const raw=(navigator.language||"en").replaceAll("_","-").toLowerCase();
  if(raw==="zh"||raw==="zh-cn"||raw==="zh-sg"||raw.startsWith("zh-hans"))return"zh-Hans";
@@ -58,15 +61,14 @@ function browserLanguage(){
  return SUPPORTED.includes(base)?base:"en";
 }
 function inspectCompatibility(){
- const names=[...new Set(performance.getEntriesByType("resource")
-  .map(entry=>{try{return new URL(entry.name,location.href).pathname.split("/").pop();}catch{return"";}})
-  .filter(name=>/^i18n-[^/]+\.js$/i.test(name)))];
- const expected=EXPECTED_I18N.every(name=>names.includes(name));
- if(expected)return{status:"compatible",label:"Совместимость: текущая версия поддерживается."};
- if(names.length>=2||(document.readyState==="complete"&&names.length>0))
-  return{status:"changed",label:"Обнаружены новые языковые файлы Flydigi. Включён резервный перевод; может потребоваться обновление расширения."};
- if(document.readyState==="complete")
-  return{status:"unknown",label:"Не удалось определить языковые файлы сайта. Проверьте работу переводов."};
+ const names=[...new Set(performance.getEntriesByType("resource").map(entry=>{
+  try{return new URL(entry.name,location.href).pathname.split("/").pop();}catch{return"";}
+ }).filter(name=>keyboardSite?/^index-[^/]+\.js$/i.test(name):/^i18n-[^/]+\.js$/i.test(name)))];
+ const expected=keyboardSite?EXPECTED_KEYBOARD:EXPECTED_I18N;
+ if(expected.every(name=>names.includes(name)))return{status:"compatible",label:"Совместимость: текущая версия поддерживается."};
+ if(names.length>0&&(names.length>=expected.length||document.readyState==="complete"))
+  return{status:"changed",label:"Обнаружены новые языковые файлы Flydigi. Может потребоваться обновление расширения."};
+ if(document.readyState==="complete")return{status:"unknown",label:"Не удалось определить языковые файлы сайта. Проверьте работу переводов."};
  return{status:"checking",label:"Совместимость: проверка языковых файлов…"};
 }
 let compatibility=inspectCompatibility();
@@ -77,7 +79,7 @@ function state(){
   original=localStorage.getItem(ORIGINAL)||(language==="ru"?"en":language);
  }catch{}
  compatibility=inspectCompatibility();
- return{language,original,russian:language==="ru",site:"space-station",compatibility};
+ return{language,original,russian:language==="ru",site:keyboardSite?"keyboard":"space-station",compatibility};
 }
 try{if(!localStorage.getItem(KEY)&&browserLanguage()==="ru")localStorage.setItem(KEY,"ru");}catch{}
 
@@ -99,7 +101,7 @@ chrome.runtime.onMessage.addListener((message,_sender,sendResponse)=>{
 });
 
 function translateNode(node){
- if(!state().russian||!node)return;
+ if(!spaceStationSite||!state().russian||!node)return;
  const walk=document.createTreeWalker(node,NodeFilter.SHOW_TEXT);
  let textNode;
  while((textNode=walk.nextNode())){
@@ -122,34 +124,61 @@ const textObserver=new MutationObserver(records=>{
  if(!state().russian)return;
  for(const record of records){
   if(record.type==="characterData")translateNode(record.target.parentElement||document);
-  for(const node of record.addedNodes||[])
-   if(node.nodeType===Node.ELEMENT_NODE||node.nodeType===Node.DOCUMENT_FRAGMENT_NODE)translateNode(node);
+  for(const node of record.addedNodes||[])if(node.nodeType===Node.ELEMENT_NODE||node.nodeType===Node.DOCUMENT_FRAGMENT_NODE)translateNode(node);
   if(record.type==="attributes")translateNode(record.target);
  }
 });
 function startTextTranslation(){
- if(!document.documentElement)return;
+ if(!spaceStationSite||!document.documentElement)return;
  translateNode(document.documentElement);
  textObserver.observe(document.documentElement,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:ATTRS});
+}
+
+// Preserve the small keyboard-site navigation label adjustment from v1.1.8.
+function patchKeyboardUpdateLabel(node){
+ if(!keyboardSite||!node)return;
+ if(node.nodeType===Node.TEXT_NODE){
+  const value=node.nodeValue||"";
+  if(value.trim()==="Обновление")node.nodeValue=value.replace("Обновление","Обновление →");
+  return;
+ }
+ if(node.nodeType!==Node.ELEMENT_NODE&&node.nodeType!==Node.DOCUMENT_NODE)return;
+ if(node.nodeType===Node.ELEMENT_NODE&&/^(SCRIPT|STYLE|NOSCRIPT)$/i.test(node.tagName))return;
+ const walker=document.createTreeWalker(node,NodeFilter.SHOW_TEXT);let textNode;
+ while((textNode=walker.nextNode())){
+  const value=textNode.nodeValue||"";
+  if(value.trim()==="Обновление")textNode.nodeValue=value.replace("Обновление","Обновление →");
+ }
+}
+const keyboardObserver=new MutationObserver(records=>{
+ for(const record of records){
+  if(record.type==="characterData")patchKeyboardUpdateLabel(record.target);
+  for(const node of record.addedNodes||[])patchKeyboardUpdateLabel(node);
+ }
+});
+function startKeyboardPatch(){
+ if(!keyboardSite)return;
+ keyboardObserver.observe(document,{subtree:true,childList:true,characterData:true});
+ if(document.documentElement)patchKeyboardUpdateLabel(document.documentElement);
 }
 
 const ID="flydigi-ru-extension-credit";
 function credit(){
  const home=document.querySelector('main[data-spec="device-home-root"][data-state="carousel"],main[data-spec="device-home-root"][data-state="empty-default"]');
  let node=document.getElementById(ID);
- if(!home){node?.remove();return;}
+ if(!spaceStationSite||!home){node?.remove();return;}
  if(node||!document.body)return;
  node=document.createElement("div");node.id=ID;
  node.style.cssText="position:fixed;right:82px;bottom:8px;z-index:2147483000;display:flex;gap:8px;max-width:calc(100vw - 110px);white-space:nowrap;font:12px/18px Arial,sans-serif;color:#8792a3";
  const add=(label,url)=>{const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=label;a.style.cssText="color:#8fb4ff;text-decoration:none";node.append(a);};
  add("При поддержке Flydigi Russia","https://vk.ru/flydigi");
- add("Расширение V2.1.0. Русская локализация от ZAMHome","https://vk.ru/@zamhomegamepad-flydigi-space-station-5-rasshirenie-dlya-chromeedge-s-ru-lok");
+ add("Расширение V2.2.0. Русская локализация от ZAMHome","https://vk.ru/@zamhomegamepad-flydigi-space-station-5-rasshirenie-dlya-chromeedge-s-ru-lok");
  document.body.append(node);
 }
 const pageObserver=new MutationObserver(credit);
 const start=()=>{
- credit();startTextTranslation();
- if(document.body)pageObserver.observe(document.body,{childList:true,subtree:true});
+ credit();startTextTranslation();startKeyboardPatch();
+ if(spaceStationSite&&document.body)pageObserver.observe(document.body,{childList:true,subtree:true});
  compatibility=inspectCompatibility();
 };
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});else start();
