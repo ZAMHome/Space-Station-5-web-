@@ -1661,7 +1661,7 @@ function translateText(value){
   if(!match)continue;
   const values=match.slice(1).map(captured=>translateText(captured));
   let valueIndex=0;
-  return target.replace(/\\{\\{\\s*[^}]+?\\s*\\}\\}/g,()=>values[valueIndex++]??"");
+  return target.replace(/\{\{\s*[^}]+?\s*\}\}/g,()=>values[valueIndex++]??"");
  }
  return value;
 }
