@@ -41,11 +41,13 @@
 "This feature is provided by the local Engine inside the desktop app, which a browser cannot start. Please use the desktop app.":"Эта функция работает через локальный движок Engine в приложении для ПК, который невозможно запустить из браузера. Пожалуйста, используйте приложение для ПК.",
 "Download the desktop app":"Скачать приложение для ПК",
 "未连接!":"Не подключено!",
+"未连接！":"Не подключено!",
 "未连接":"Не подключено",
 "删除":"Удалить",
-"连接引导":"Руководство по подключению",
-"Connection Guide":"Руководство по подключению",
-"Not connected":"Не подключено"
+"连接引导":"Как подключить",
+"Connection Guide":"Как подключить",
+"Not connected":"Не подключено",
+"Firmware updates are available in the desktop app only.":"Обновление прошивки доступно только в приложении для ПК."
 };
 const ATTRS=["title","aria-label","placeholder","alt"];
 function translateNode(node){
@@ -58,8 +60,8 @@ function translateNode(node){
   const raw=textNode.nodeValue,trimmed=raw.trim(),translated=TEXT_RU[trimmed];
   if(translated)textNode.nodeValue=raw.replace(trimmed,translated);
  }
- const elements=node.nodeType===Node.ELEMENT_NODE?[node,...node.querySelectorAll("*")]:[];
- for(const el of elements)for(const attr of ATTRS){const value=el.getAttribute(attr);if(value&&TEXT_RU[value])el.setAttribute(attr,TEXT_RU[value]);}
+ const elements=node.nodeType===Node.ELEMENT_NODE?[node,...node.querySelectorAll("*")]:node.querySelectorAll?[...node.querySelectorAll("*")]:[];
+ for(const el of elements){for(const attr of ATTRS){const value=el.getAttribute(attr);if(value&&TEXT_RU[value])el.setAttribute(attr,TEXT_RU[value]);}if(el.shadowRoot){translateNode(el.shadowRoot);try{textObserver.observe(el.shadowRoot,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:ATTRS});}catch{}}}
 }
 const textObserver=new MutationObserver(records=>{
  if(!state().russian)return;
