@@ -96,6 +96,33 @@ const TEXT_RU={
 "firmware.components.rf":"RF-прошивка",
 "firmware.components.main":"Прошивка основного контроллера"
 };
+
+ // The agreement is rendered as separate bold headings and paragraph text nodes.
+ // Split the existing full-paragraph translations so both DOM layouts are covered.
+ const AGREEMENT_HEADINGS=[
+  "Scope of Application","Applicable equipment","Service Changes",
+  "Account Registration","Account Security","Compliance Use","Account Activity",
+  "Member Levels and Privileges","Points will be cleared","Member Mall",
+  "Returns and Refunds","Compliance Usage","Service Availability",
+  "Unauthorized Downloads and Non-Genuine Devices"
+ ];
+ for(const heading of AGREEMENT_HEADINGS){
+  const source=Object.keys(TEXT_RU).find(key=>key.startsWith(heading+" "));
+  if(!source)continue;
+  const translated=TEXT_RU[source];
+  const separator=translated.indexOf(". ");
+  if(separator<0)continue;
+  const bodySource=source.slice(heading.length).trim();
+  const bodyTranslation=translated.slice(separator+2).trim();
+  TEXT_RU[heading]=translated.slice(0,separator);
+  TEXT_RU[bodySource]=bodyTranslation;
+ }
+ // In the current web build, the first heading is split into two <strong> nodes.
+ TEXT_RU["Scope of"]="Область";
+ TEXT_RU["Application"]="применения";
+ // The contact email is a separate link node in the agreement.
+ TEXT_RU["When you have other issues related to complaints, suggestions, or feedback, please contact us via"]="По вопросам, жалобам, предложениям и отзывам обращайтесь к нам по адресу";
+
 const ATTRS=["title","aria-label","placeholder","alt"];
 function browserLanguage(){
  const raw=(navigator.language||"en").replaceAll("_","-").toLowerCase();
@@ -216,8 +243,20 @@ function credit(){
  node=document.createElement("div");node.id=ID;
  node.style.cssText="position:fixed;right:82px;bottom:8px;z-index:2147483000;display:flex;gap:8px;max-width:calc(100vw - 110px);white-space:nowrap;font:12px/18px Arial,sans-serif;color:#8792a3";
  const add=(label,url)=>{const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=label;a.style.cssText="color:#8fb4ff;text-decoration:none";node.append(a);};
- add("При поддержке Flydigi Russia","https://vk.ru/flydigi");
- add("Расширение V2.2.0. Русская локализация от ZAMHome","https://vk.ru/@zamhomegamepad-flydigi-space-station-5-rasshirenie-dlya-chromeedge-s-ru-lok");
+ const version=chrome.runtime.getManifest().version;
+ const creditText=document.createElement("span");
+ creditText.textContent="Версия плагина RU-локализации: "+version+". Автор плагина → ";
+ node.append(creditText);
+ add("ZAMHome","https://vk.ru/zamhomegamepad");
+ node.append(document.createTextNode("."));
+ node.style.right="82px";
+ node.style.maxWidth="calc(100vw - 110px)";
+ node.style.flexWrap="wrap";
+ node.style.justifyContent="flex-end";
+ node.style.textAlign="right";
+ node.style.background="rgba(20,24,32,.72)";
+ node.style.padding="2px 6px";
+ node.style.borderRadius="4px";
  document.body.append(node);
 }
 const pageObserver=new MutationObserver(credit);
