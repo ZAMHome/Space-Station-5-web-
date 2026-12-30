@@ -1,1 +1,40 @@
-const statusEl=document.getElementById("status"),button=document.getElementById("toggle");function show(s){statusEl.textContent=s.russian?"Сейчас включён русский язык.":`Исходный язык: ${s.language}.`;button.textContent=s.russian?"Переключить на Original":"Включить русский (RU)";button.disabled=false;}chrome.tabs.query({active:true,currentWindow:true},tabs=>{const tab=tabs&&tabs[0];if(!tab?.url?.startsWith("https://space_station.flydigi.com/")){statusEl.textContent="Откройте Flydigi Space Station 5.";button.textContent="Недоступно на этой странице";return;}chrome.tabs.sendMessage(tab.id,{type:"get-state"},response=>{if(chrome.runtime.lastError||!response){statusEl.textContent="Не удалось связаться со страницей. Обновите её.";button.textContent="Повторить после обновления";return;}show(response);});});button.addEventListener("click",()=>{button.disabled=true;chrome.tabs.query({active:true,currentWindow:true},tabs=>{const tab=tabs&&tabs[0];if(!tab)return;chrome.tabs.sendMessage(tab.id,{type:"toggle"},response=>{if(chrome.runtime.lastError||!response?.ok){statusEl.textContent="Не удалось переключить язык. Обновите страницу.";button.disabled=false;return;}statusEl.textContent=response.russian?"Русский включён.":"Исходный язык восстановлен.";button.textContent=response.russian?"RU включён":"Original включён";});});});
+const statusEl=document.getElementById("status"),compatEl=document.getElementById("compatibility"),button=document.getElementById("toggle");
+function show(s){
+ statusEl.textContent=s.russian?"Сейчас включён русский язык.":`Исходный язык: ${s.language}.`;
+ const c=s.compatibility||{};
+ compatEl.textContent=c.label||"Совместимость: нет данных.";
+ compatEl.dataset.state=c.status||"checking";
+ button.textContent=s.russian?"Переключить на Original":"Включить русский (RU)";
+ button.disabled=false;
+}
+chrome.tabs.query({active:true,currentWindow:true},tabs=>{
+ const tab=tabs&&tabs[0];
+ if(!tab?.url?.startsWith("https://space_station.flydigi.com/")){
+  statusEl.textContent="Откройте Flydigi Space Station 5.";
+  compatEl.textContent="Проверка доступна только на странице приложения.";
+  button.textContent="Недоступно на этой странице";return;
+ }
+ chrome.tabs.sendMessage(tab.id,{type:"get-state"},response=>{
+  if(chrome.runtime.lastError||!response){
+   statusEl.textContent="Не удалось связаться со страницей. Обновите её.";
+   compatEl.textContent="Проверка совместимости недоступна.";
+   button.textContent="Повторить после обновления";return;
+  }
+  show(response);
+ });
+});
+button.addEventListener("click",()=>{
+ button.disabled=true;
+ chrome.tabs.query({active:true,currentWindow:true},tabs=>{
+  const tab=tabs&&tabs[0];if(!tab)return;
+  chrome.tabs.sendMessage(tab.id,{type:"toggle"},response=>{
+   if(chrome.runtime.lastError||!response?.ok){
+    statusEl.textContent="Не удалось переключить язык. Обновите страницу.";
+    button.disabled=false;return;
+   }
+   statusEl.textContent=response.russian?"Русский включён.":"Исходный язык восстановлен.";
+   compatEl.textContent=(response.compatibility&&response.compatibility.label)||"Проверка совместимости…";
+   button.textContent=response.russian?"RU включён":"Original включён";
+  });
+ });
+});
