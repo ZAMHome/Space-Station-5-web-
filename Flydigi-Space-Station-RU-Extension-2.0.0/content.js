@@ -95,7 +95,7 @@ const TEXT_RU={
 "firmware.components.si":"SI-прошивка",
 "firmware.components.screen":"Прошивка экрана",
 "firmware.components.rf":"RF-прошивка",
-"firmware.components.main":"Прошивка основного контроллера"
+"firmware.components.main":"Прошивка основного контроллера",
 "Flydigi Space Station Privacy Policy":"Политика конфиденциальности Flydigi Space Station",
 "This Privacy Policy (hereinafter referred to as \"this Policy\") describes the policies and measures of the \"Flydigi Space Station\" software regarding the collection, use, and protection of users' personal information. Please read this Policy carefully so that you can understand how we protect your privacy.":"Настоящая Политика конфиденциальности (далее — «Политика») описывает правила и меры, применяемые программным обеспечением «Flydigi Space Station» при сборе, использовании и защите персональных данных пользователей. Внимательно ознакомьтесь с Политикой, чтобы понять, как мы защищаем вашу конфиденциальность.",
 "Please carefully read and understand this Agreement before using this software. Once you click \"Agree\" or use this software, it indicates that you accept all the terms of this Agreement.":"Перед использованием программы внимательно прочитайте и уясните условия настоящего Соглашения. Нажимая «Согласен» или используя программу, вы подтверждаете принятие всех его условий.",
