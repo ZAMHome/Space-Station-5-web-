@@ -1645,10 +1645,9 @@ function translateText(value){
   return "В этом слое хранится "+macroCount[1]+" "+noun;
  }
  const escapeRegex=value=>value.replace(/[|\\{}()[\]^$+*?.-]/g,"\\$&");
- for(const [source,target] of Object.entries(TEXT_RU)){
+ if(!translateText.templates)translateText.templates=Object.entries(TEXT_RU).filter(([source])=>source.includes("{{"));
+ for(const [source,target] of translateText.templates){
   if(!source.includes("{{"))continue;
-  const names=[...source.matchAll(/\{\{\s*([^}]+?)\s*\}\}/g)].map(m=>m[1]);
-  if(!names.length)continue;
   let pattern="",cursor=0;
   const token=/\{\{\s*([^}]+?)\s*\}\}/g;
   let part;
