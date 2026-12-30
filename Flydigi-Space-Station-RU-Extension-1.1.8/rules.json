@@ -1,0 +1,40 @@
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "extensionPath": "/patched/vendor-flydigi-ui.js"
+      }
+    },
+    "condition": {
+      "regexFilter": "^https://space_station\\.flydigi\\.com/assets/vendor-flydigi-ui-Ca-u3NIC\\.js$",
+      "resourceTypes": [
+        "script"
+      ],
+      "requestMethods": [
+        "get"
+      ]
+    }
+  },
+  {
+    "id": 2,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "extensionPath": "/patched/keyboard-index.js"
+      }
+    },
+    "condition": {
+      "regexFilter": "^https://keyboard\\.flydigi\\.com/assets/index-BBTFRQvA\\.js$",
+      "resourceTypes": [
+        "script"
+      ],
+      "requestMethods": [
+        "get"
+      ]
+    }
+  }
+]

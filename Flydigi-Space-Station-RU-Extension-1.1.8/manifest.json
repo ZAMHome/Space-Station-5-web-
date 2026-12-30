@@ -1,0 +1,50 @@
+{
+  "manifest_version": 3,
+  "name": "Flydigi Space Station + Keyboard — Русский язык",
+  "version": "1.1.8",
+  "description": "Добавляет русскую локализацию Flydigi Space Station и Flydigi Keyboard с автоматическим выбором языка браузера и переключателем RU / Original.",
+  "permissions": [
+    "declarativeNetRequestWithHostAccess"
+  ],
+  "host_permissions": [
+    "https://space_station.flydigi.com/*",
+    "https://keyboard.flydigi.com/*"
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "flydigi_ru_patch",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "patched/vendor-flydigi-ui.js",
+        "patched/keyboard-index.js"
+      ],
+      "matches": [
+        "https://space_station.flydigi.com/*",
+        "https://keyboard.flydigi.com/*"
+      ]
+    }
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://space_station.flydigi.com/*",
+        "https://keyboard.flydigi.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "action": {
+    "default_title": "Flydigi RU / Original",
+    "default_popup": "popup.html"
+  }
+}
