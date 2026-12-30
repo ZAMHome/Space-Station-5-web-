@@ -168,6 +168,56 @@ Object.assign(TEXT_RU,{"app.connection.actions.connect":"Подключить","
  // The contact email is a separate link node in the agreement.
  TEXT_RU["When you have other issues related to complaints, suggestions, or feedback, please contact us via"]="По вопросам, жалобам, предложениям и отзывам обращайтесь к нам по адресу";
 
+
+// Restored exact English UI labels using the original Russian wording from the 2.2.4 dictionaries.
+Object.assign(TEXT_RU,{
+  "Official material library": "Официальная библиотека материалов",
+  "Upload material": "Загрузить материал",
+  "Loading official material library...": "Загрузка официальной библиотеки материалов…",
+  "Loading official material library…": "Загрузка официальной библиотеки материалов…",
+  "Unable to load the official material. Try again later.": "Не удалось загрузить официальный материал. Попробуйте позже.",
+  "When enabled, controller and Dock lighting turn off while charging and the controller enters sleep mode.": "При включении подсветка геймпада и дока гаснет при зарядке, геймпад переходит в сон.",
+  "Turn off Dock lighting when the system shuts down or sleeps. When disabled, Dock lighting stays on.": "Выключать подсветку дока при выключении или сне системы. Если отключено — подсветка дока остаётся включённой.",
+  "Show the current battery level with an animation while the controller is charging on the Dock.": "Показывать уровень заряда анимацией, пока геймпад заряжается на доке.",
+  "The Dock's default lighting effect with overall brightness control.": "Стандартный эффект подсветки дока с общей яркостью.",
+  "Default lighting preview": "Превью подсветки",
+  "Diagonal flow": "Диагональная",
+  "Solid gradient": "Градиент",
+  "Wave gradient": "Волна",
+  "Rainbow": "Радуга",
+  "Pulse": "Импульс",
+  "Diagonal flow Solid gradientWave gradient Rainbow Pulse": "Диагональная Градиент Волна Радуга Импульс",
+  "Lighting settings": "Настройки подсветки",
+  "This mode has no adjustable lighting parameters.": "В этом режиме нет настраиваемых параметров подсветки.",
+  "After changing the lighting, click the button below to apply it to the Dock.": "После изменения подсветки нажмите кнопку ниже, чтобы применить её к док-станции.",
+  "Apply to Dock": "Применить к доку",
+  "Flydigi Controller Charging Dock 2 Pro Phantom Blade Zero Edition": "Зарядная док-станция 2 Pro, издание Phantom Blade Zero",
+  "Devices": "Устройства",
+  "Device": "Устройство",
+  "Profile": "Профиль",
+  "Next": "Далее",
+  "Previous": "Назад",
+  "Add Device": "Добавить",
+  "Add device": "Добавить",
+  "Connect": "Подключить",
+  "Settings": "Настройки",
+  "Battery {{percent}}%": "Бат. {{percent}}%",
+  "Battery {{percent}}%, charging": "Бат. {{percent}}%, зарядка",
+  "Battery —": "Бат. —",
+  "Connection Guide": "Справка",
+  "Disconnected": "Не подключён",
+  "Enter Settings": "Настройки",
+  "Controller & Dock": "Геймпад и док",
+  "Keyboard": "Клавиатура",
+  "Official library": "Официальная библиотека материалов",
+  "Current material": "Текущий материал",
+  "No material selected": "Материал не выбран",
+  "Choose an official material or upload your own image.": "Выберите официальный материал или загрузите своё изображение.",
+  "Custom settings": "Свои настройки",
+  "Options": "Параметры",
+  "Connected": "Подключён"
+});
+
 const ATTRS=["title","aria-label","placeholder","alt"];
 function normalizeLanguage(value){
  const raw=String(value||"").replaceAll("_","-").toLowerCase();
