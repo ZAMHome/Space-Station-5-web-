@@ -1542,6 +1542,49 @@ Object.assign(TEXT_RU,{
   "Trigger haptics": "Виброотдача триггеров"
 });
 
+
+
+// Restore legacy English UI labels using the original Russian dictionaries (v1.1.8 / current bundled locale).
+Object.assign(TEXT_RU,{
+  "Official material library": "Официальная библиотека материалов",
+  "Upload material": "Загрузить материал",
+  "Loading official material library...": "Загрузка официальной библиотеки материалов…",
+  "When enabled, controller and Dock lighting turn off while charging and the controller enters sleep mode.": "При включении подсветка геймпада и дока гаснет при зарядке, геймпад переходит в сон.",
+  "Turn off Dock lighting when the system shuts down or sleeps. When disabled, Dock lighting stays on.": "Выключать подсветку дока при выключении или сне системы. Если отключено — подсветка дока остаётся включённой.",
+  "Show the current battery level with an animation while the controller is charging on the Dock.": "Показывать уровень заряда анимацией, пока геймпад заряжается на доке.",
+  "The Dock's default lighting effect with overall brightness control.": "Стандартный эффект подсветки дока с общей яркостью.",
+  "Default lighting preview": "Превью подсветки",
+  "Diagonal flow": "Диагональная",
+  "Solid gradient": "Градиент",
+  "Wave gradient": "Волна",
+  "Rainbow": "Радуга",
+  "Pulse": "Импульс",
+  "Lighting settings": "Настройки подсветки",
+  "This mode has no adjustable lighting parameters.": "В этом режиме нет настраиваемых параметров подсветки.",
+  "After changing the lighting, click the button below to apply it to the Dock.": "После изменения подсветки нажмите кнопку ниже, чтобы применить её к док-станции.",
+  "Apply to Dock": "Применить к доку",
+  "Flydigi Controller Charging Dock 2 Pro Phantom Blade Zero Edition": "Зарядная док-станция 2 Pro, издание Phantom Blade Zero",
+  "Flydigi Controller Charging Dock 2 Pro Phantom Blade Zero Edition ": "Зарядная док-станция 2 Pro, издание Phantom Blade Zero",
+  "Devices": "Устройства",
+  "Device home": "Устройства",
+  "Welcome!": "Добро пожаловать!",
+  "Add Device": "Добавить",
+  "No Paired Devices": "Нет устройств",
+  "Select Add Device below to start pairing.": "Нажмите «Добавить», чтобы подключить устройство.",
+  "Not connected": "Не подключён",
+  "Connection Guide": "Справка",
+  "Open On-board Profile": "Профиль на устройстве",
+  "Refresh": "Обновить",
+  "Reading...": "Чтение…",
+  "User": "Профиль",
+  "Settings": "Настройки",
+  "Connect Device": "Подключить",
+  "Keyboard": "Клавиатура",
+  "Open settings": "Открыть настройки",
+  "Controller & Dock": "Геймпад и док",
+  "Connect a physical device to open its settings.": "Подключите устройство для настроек."
+});
+
 function translateNode(node){
  if(!spaceStationSite||!state().russian||!node)return;
  const walk=document.createTreeWalker(node,NodeFilter.SHOW_TEXT);
