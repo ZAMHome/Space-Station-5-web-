@@ -9,7 +9,7 @@
       }
     },
     "condition": {
-      "regexFilter": "^https://space_station\\\\.flydigi\\\\.com/assets/i18n-UzTGDV__\\\\.js$",
+      "regexFilter": "^https://space_station\\.flydigi\\.com/assets/i18n-UzTGDV__\\.js$",
       "resourceTypes": [
         "script"
       ],
@@ -28,7 +28,7 @@
       }
     },
     "condition": {
-      "regexFilter": "^https://space_station\\\\.flydigi\\\\.com/assets/i18n-BzR3bFg_\\\\.js$",
+      "regexFilter": "^https://space_station\\.flydigi\\.com/assets/i18n-BzR3bFg_\\.js$",
       "resourceTypes": [
         "script"
       ],
@@ -47,7 +47,7 @@
       }
     },
     "condition": {
-      "regexFilter": "^https://keyboard\\\\.flydigi\\\\.com/assets/index-BBTFRQvA\\\\.js$",
+      "regexFilter": "^https://keyboard\\.flydigi\\.com/assets/index-BBTFRQvA\\.js$",
       "resourceTypes": [
         "script"
       ],
