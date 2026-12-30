@@ -11,9 +11,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Create ZIP
-        run: cd Flydigi-Space-Station-RU-Extension-2.0.0 && zip -r ../Flydigi-Space-Station-RU-Extension-2.0.0.zip .
+        run: cd Flydigi-Space-Station-RU-Extension-2.0.0 && zip -r ../Flydigi-Space-Station-RU-Extension-2.1.0.zip .
       - uses: actions/upload-artifact@v4
         with:
-          name: Flydigi-Space-Station-RU-Extension-2.0.0
-          path: Flydigi-Space-Station-RU-Extension-2.0.0.zip
+          name: Flydigi-Space-Station-RU-Extension-2.1.0
+          path: Flydigi-Space-Station-RU-Extension-2.1.0.zip
           retention-days: 30
