@@ -1,43 +1,5 @@
 [
   {
-    "id": 1,
-    "priority": 1,
-    "action": {
-      "type": "redirect",
-      "redirect": {
-        "extensionPath": "/patched/i18n-runtime.js"
-      }
-    },
-    "condition": {
-      "regexFilter": "^https://space_station\\.flydigi\\.com/assets/i18n-UzTGDV__\\.js$",
-      "resourceTypes": [
-        "script"
-      ],
-      "requestMethods": [
-        "get"
-      ]
-    }
-  },
-  {
-    "id": 2,
-    "priority": 1,
-    "action": {
-      "type": "redirect",
-      "redirect": {
-        "extensionPath": "/patched/i18n-controller.js"
-      }
-    },
-    "condition": {
-      "regexFilter": "^https://space_station\\.flydigi\\.com/assets/i18n-BzR3bFg_\\.js$",
-      "resourceTypes": [
-        "script"
-      ],
-      "requestMethods": [
-        "get"
-      ]
-    }
-  },
-  {
     "id": 3,
     "priority": 1,
     "action": {
