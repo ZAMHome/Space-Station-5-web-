@@ -177,6 +177,7 @@ Object.assign(TEXT_RU,{"app.connection.actions.connect":"Подключить","
 
 // Restored exact English UI labels using the original Russian wording from the 2.2.4 dictionaries.
 Object.assign(TEXT_RU,{
+  "Keep controller and Dock lighting modes synchronized. When disabled, Space Station adjusts only the Dock lighting mode.": "Синхронизировать режимы подсветки геймпада и док-станции. Если отключено, Space Station изменяет только режим подсветки док-станции.",
   "Official material library": "Официальная библиотека материалов",
   "Upload material": "Загрузить материал",
   "Loading official material library...": "Загрузка официальной библиотеки материалов…",
