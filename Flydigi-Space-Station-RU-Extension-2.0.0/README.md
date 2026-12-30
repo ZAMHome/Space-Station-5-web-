@@ -1,4 +1,4 @@
-# Flydigi Space Station 5 + Flydigi Keyboard — Русская локализация 2.2.1
+# Flydigi Space Station 5 + Flydigi Keyboard — Русская локализация 2.2.2
 
 Расширение Manifest V3 добавляет русскую локализацию двум веб-приложениям Flydigi:
 
