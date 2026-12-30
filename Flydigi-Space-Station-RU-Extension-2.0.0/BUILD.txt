@@ -1,1 +1,1 @@
-Build source for Flydigi Space Station 5 Russian localization 2.0.0.
+Build source for Flydigi Space Station 5 + Keyboard Russian localization 2.2.0.
