@@ -250,6 +250,14 @@ chrome.runtime.onMessage.addListener((message,_sender,sendResponse)=>{
  return true;
 });
 
+// Explicit English UI strings used by the dock material library error notifications.
+Object.assign(TEXT_RU,{
+  "Unable to load the official material. Try again later.": "Не удалось загрузить официальный материал. Попробуйте позже.",
+  "Unable to load the official library. Try again later.": "Не удалось загрузить официальную библиотеку материалов. Попробуйте позже.",
+  "Failed to load the official material. Please try again later.": "Не удалось загрузить официальный материал. Попробуйте позже.",
+  "The official material could not be loaded. Please try again later.": "Не удалось загрузить официальный материал. Попробуйте позже."
+});
+
 // English source strings from the controller i18n bundle: DOM fallback for controller settings.
 Object.assign(TEXT_RU,{
   "Connect Device": "Подключить",
