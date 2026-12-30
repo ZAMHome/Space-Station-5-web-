@@ -34,7 +34,18 @@
 "Connected":"Подключён",
 "Loading":"Загрузка…",
 "Apply to dock":"Применить к док-станции",
-"Select a charging dock":"Выберите зарядную док-станцию"
+"Select a charging dock":"Выберите зарядную док-станцию",
+"ENGINE REQUIRED":"ДЛЯ РАБОТЫ НУЖЕН X-HAPTIC ENGINE",
+"X-HAPTIC ENGINE REQUIRED":"ДЛЯ РАБОТЫ НУЖЕН X-HAPTIC ENGINE",
+"Available in the desktop app only":"Доступно только в приложении для ПК",
+"This feature is provided by the local Engine inside the desktop app, which a browser cannot start. Please use the desktop app.":"Эта функция работает через локальный движок Engine в приложении для ПК, который невозможно запустить из браузера. Пожалуйста, используйте приложение для ПК.",
+"Download the desktop app":"Скачать приложение для ПК",
+"未连接!":"Не подключено!",
+"未连接":"Не подключено",
+"删除":"Удалить",
+"连接引导":"Руководство по подключению",
+"Connection Guide":"Руководство по подключению",
+"Not connected":"Не подключено"
 };
 const ATTRS=["title","aria-label","placeholder","alt"];
 function translateNode(node){
