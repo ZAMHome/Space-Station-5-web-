@@ -206,6 +206,17 @@ function state(){
    localStorage.setItem(MODE,mode);
   }
   if(mode==="auto"){
+   // If the web app changes its language after startup, preserve the user's
+   // selection instead of forcing the browser-detected language back.
+   const storedLanguage=normalizeLanguage(localStorage.getItem(KEY));
+   const automaticLanguage=detected==="ru"?"ru":null;
+   if(storedLanguage&&storedLanguage!==automaticLanguage){
+    mode="manual";
+    localStorage.setItem(MODE,"manual");
+    localStorage.setItem(ORIGINAL,detected);
+   }
+  }
+  if(mode==="auto"){
    language=detected;
    if(detected==="ru")localStorage.setItem(KEY,"ru");
    else localStorage.removeItem(KEY);
