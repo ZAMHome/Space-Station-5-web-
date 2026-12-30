@@ -1,17 +1,20 @@
 const statusEl=document.getElementById("status"),compatEl=document.getElementById("compatibility"),button=document.getElementById("toggle");
 function show(s){
+ const siteName=s.site==="keyboard"?"Flydigi Keyboard":"Flydigi Space Station 5";
  statusEl.textContent=s.russian?"Сейчас включён русский язык.":`Исходный язык: ${s.language}.`;
  const c=s.compatibility||{};
  compatEl.textContent=c.label||"Совместимость: нет данных.";
  compatEl.dataset.state=c.status||"checking";
  button.textContent=s.russian?"Переключить на Original":"Включить русский (RU)";
  button.disabled=false;
+ button.title=siteName;
 }
 chrome.tabs.query({active:true,currentWindow:true},tabs=>{
  const tab=tabs&&tabs[0];
- if(!tab?.url?.startsWith("https://space_station.flydigi.com/")){
-  statusEl.textContent="Откройте Flydigi Space Station 5.";
-  compatEl.textContent="Проверка доступна только на странице приложения.";
+ const valid=tab?.url&&(tab.url.startsWith("https://space_station.flydigi.com/")||tab.url.startsWith("https://keyboard.flydigi.com/"));
+ if(!valid){
+  statusEl.textContent="Откройте Flydigi Space Station 5 или Flydigi Keyboard.";
+  compatEl.textContent="Проверка доступна на страницах этих веб-приложений.";
   button.textContent="Недоступно на этой странице";return;
  }
  chrome.tabs.sendMessage(tab.id,{type:"get-state"},response=>{
