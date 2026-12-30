@@ -1,4 +1,4 @@
-# Flydigi Space Station 5 + Flydigi Keyboard — Русская локализация 2.2.0
+# Flydigi Space Station 5 + Flydigi Keyboard — Русская локализация 2.2.1
 
 Расширение Manifest V3 добавляет русскую локализацию двум веб-приложениям Flydigi:
 
@@ -21,3 +21,6 @@
 
 ## Примечание
 Восстановлен модуль русификации Flydigi Keyboard из ранее работавшей версии расширения. Если Flydigi обновит основной JS-файл Keyboard или изменит структуру приложения, потребуется проверить и обновить соответствующий патч.
+
+## First-run consent
+The first-run terms of service and Privacy & Data consent dialog is translated into Russian, including the agreement text and consent actions.
