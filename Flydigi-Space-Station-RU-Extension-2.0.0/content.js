@@ -1659,12 +1659,9 @@ function translateText(value){
   pattern+=escapeRegex(source.slice(cursor));
   const match=value.match(new RegExp("^"+pattern+"$"));
   if(!match)continue;
-  let result=target;
-  names.forEach((name,index)=>{
-   const captured=translateText(match[index+1]);
-   result=result.replace(new RegExp("\\{\\{\\s*"+escapeRegex(name)+"\\s*\\}\\}","g"),captured);
-  });
-  return result;
+  const values=match.slice(1).map(captured=>translateText(captured));
+  let valueIndex=0;
+  return target.replace(/\\{\\{\\s*[^}]+?\\s*\\}\\}/g,()=>values[valueIndex++]??"");
  }
  return value;
 }
