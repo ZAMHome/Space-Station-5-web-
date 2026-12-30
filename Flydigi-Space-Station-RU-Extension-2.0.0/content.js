@@ -249,7 +249,7 @@ function credit(){
  node=document.createElement("div");node.id=ID;
  node.style.cssText="position:fixed;right:82px;bottom:8px;z-index:2147483000;display:flex;align-items:center;justify-content:flex-end;gap:4px;max-width:calc(100vw - 110px);white-space:normal;text-align:right;font:12px/18px Arial,sans-serif;color:#8792a3;background:rgba(20,24,32,.72);padding:2px 6px;border-radius:4px;pointer-events:auto";
  const add=(label,url)=>{const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=label;a.style.cssText="color:#8fb4ff;text-decoration:none";node.append(a);};
- add("При поддержке Flydigi Russia","https://vk.ru/flydigi");
+ add("При поддержке Flydigi Russia.","https://vk.ru/flydigi");
  const version=chrome.runtime.getManifest().version;
  const creditText=document.createElement("span");
  creditText.textContent="Версия плагина RU-локализации: "+version+". Автор плагина → ";
