@@ -120,6 +120,10 @@ const TEXT_RU={
  // In the current web build, the first heading is split into two <strong> nodes.
  TEXT_RU["Scope of"]="Область";
  TEXT_RU["Application"]="применения";
+
+ TEXT_RU['The "Services" in this Agreement refer to all services provided by Flydigi to you through the "Flydigi Space Station" (hereinafter referred to as "Flydigi Space Station" or "Software") software, with the specific content subject to the functions in the software version you have downloaded. All functions and services provided by the Software are only valid for the genuine software downloaded from official channels (such as Flydigi\'s official website ']='Под «Услугами» в настоящем Соглашении понимаются все услуги, которые Flydigi предоставляет вам через программу «Flydigi Space Station» (далее — «Flydigi Space Station» или «Программа»). Конкретный перечень услуг определяется функциями установленной вами версии программы. Все функции и услуги доступны только в подлинной версии программы, загруженной из официальных источников (например, с официального сайта Flydigi ';
+ TEXT_RU['), and Flydigi shall not assume any liability for software applications downloaded from non-official channels or any losses caused thereby.']= '), загруженные из неофициальных источников приложения и вызванные этим убытки не входят в сферу ответственности Flydigi.';
+
  // The contact email is a separate link node in the agreement.
  TEXT_RU["When you have other issues related to complaints, suggestions, or feedback, please contact us via"]="По вопросам, жалобам, предложениям и отзывам обращайтесь к нам по адресу";
 
