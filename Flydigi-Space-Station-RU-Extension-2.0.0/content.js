@@ -239,13 +239,15 @@ function startKeyboardPatch(){
 }
 
 const ID="flydigi-ru-extension-credit";
+function isDeviceCenterPage(){
+ return spaceStationSite&&location.hash.split("?")[0]==="#/deviceCenter";
+}
 function credit(){
- const home=document.querySelector('main[data-spec="device-home-root"][data-state="carousel"],main[data-spec="device-home-root"][data-state="empty-default"]');
  let node=document.getElementById(ID);
- if(!spaceStationSite||!home){node?.remove();return;}
+ if(!isDeviceCenterPage()){node?.remove();return;}
  if(node||!document.body)return;
  node=document.createElement("div");node.id=ID;
- node.style.cssText="position:fixed;right:82px;bottom:8px;z-index:2147483000;display:flex;gap:8px;max-width:calc(100vw - 110px);white-space:nowrap;font:12px/18px Arial,sans-serif;color:#8792a3";
+ node.style.cssText="position:fixed;right:82px;bottom:8px;z-index:2147483000;display:flex;align-items:center;justify-content:flex-end;gap:4px;max-width:calc(100vw - 110px);white-space:normal;text-align:right;font:12px/18px Arial,sans-serif;color:#8792a3;background:rgba(20,24,32,.72);padding:2px 6px;border-radius:4px;pointer-events:auto";
  const add=(label,url)=>{const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=label;a.style.cssText="color:#8fb4ff;text-decoration:none";node.append(a);};
  add("При поддержке Flydigi Russia","https://vk.ru/flydigi");
  const version=chrome.runtime.getManifest().version;
@@ -254,14 +256,6 @@ function credit(){
  node.append(creditText);
  add("ZAMHome","https://vk.ru/zamhomegamepad");
  node.append(document.createTextNode("."));
- node.style.right="82px";
- node.style.maxWidth="calc(100vw - 110px)";
- node.style.flexWrap="wrap";
- node.style.justifyContent="flex-end";
- node.style.textAlign="right";
- node.style.background="rgba(20,24,32,.72)";
- node.style.padding="2px 6px";
- node.style.borderRadius="4px";
  document.body.append(node);
 }
 const pageObserver=new MutationObserver(credit);
@@ -271,11 +265,12 @@ const start=()=>{
  compatibility=inspectCompatibility();
 };
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});else start();
-window.addEventListener("load",()=>{setTimeout(()=>{compatibility=inspectCompatibility();},500);},{once:true});
+window.addEventListener("load",()=>{setTimeout(()=>{compatibility=inspectCompatibility();credit();},500);},{once:true});
 if("PerformanceObserver"in window){
  try{new PerformanceObserver(()=>{compatibility=inspectCompatibility();}).observe({type:"resource",buffered:true});}catch{}
 }
 window.addEventListener("popstate",credit);
+window.addEventListener("hashchange",credit);
 for(const method of["pushState","replaceState"]){
  const original=history[method].bind(history);
  history[method]=(...args)=>{const result=original(...args);queueMicrotask(credit);return result;};
