@@ -1635,6 +1635,39 @@ Object.assign(TEXT_RU,{
   "Connect a physical device to open its settings.": "Подключите устройство для настроек."
 });
 
+function translateText(value){
+ if(!value)return value;
+ if(TEXT_RU[value])return TEXT_RU[value];
+ const macroCount=value.match(/^This layer independently stores (\d+) macros?$/);
+ if(macroCount){
+  const n=Number(macroCount[1]),m10=n%10,m100=n%100;
+  const noun=(m10===1&&m100!==11)?"макрос":(m10>=2&&m10<=4&&!(m100>=12&&m100<=14))?"макроса":"макросов";
+  return "В этом слое хранится "+macroCount[1]+" "+noun;
+ }
+ const escapeRegex=value=>value.replace(/[|\\{}()[\]^$+*?.-]/g,"\\$&");
+ for(const [source,target] of Object.entries(TEXT_RU)){
+  if(!source.includes("{{"))continue;
+  const names=[...source.matchAll(/\{\{\s*([^}]+?)\s*\}\}/g)].map(m=>m[1]);
+  if(!names.length)continue;
+  let pattern="",cursor=0;
+  const token=/\{\{\s*([^}]+?)\s*\}\}/g;
+  let part;
+  while((part=token.exec(source))){
+   pattern+=escapeRegex(source.slice(cursor,part.index))+"([\\s\\S]+?)";
+   cursor=part.index+part[0].length;
+  }
+  pattern+=escapeRegex(source.slice(cursor));
+  const match=value.match(new RegExp("^"+pattern+"$"));
+  if(!match)continue;
+  let result=target;
+  names.forEach((name,index)=>{
+   const captured=translateText(match[index+1]);
+   result=result.replace(new RegExp("\\{\\{\\s*"+escapeRegex(name)+"\\s*\\}\\}","g"),captured);
+  });
+  return result;
+ }
+ return value;
+}
 function translateNode(node){
  if(!spaceStationSite||!state().russian||!node)return;
  const walk=document.createTreeWalker(node,NodeFilter.SHOW_TEXT);
@@ -1642,13 +1675,13 @@ function translateNode(node){
  while((textNode=walk.nextNode())){
   const parent=textNode.parentElement;
   if(!parent||/^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA|INPUT)$/i.test(parent.tagName))continue;
-  const raw=textNode.nodeValue,trimmed=raw.trim(),translated=TEXT_RU[trimmed];
-  if(translated)textNode.nodeValue=raw.replace(trimmed,translated);
+  const raw=textNode.nodeValue,trimmed=raw.trim(),translated=translateText(trimmed);
+  if(translated!==trimmed)textNode.nodeValue=raw.replace(trimmed,translated);
  }
  const elements=node.nodeType===Node.ELEMENT_NODE?[node,...node.querySelectorAll("*")]:
   node.querySelectorAll?[...node.querySelectorAll("*")]:[];
  for(const el of elements){
-  for(const attr of ATTRS){const value=el.getAttribute(attr);if(value&&TEXT_RU[value])el.setAttribute(attr,TEXT_RU[value]);}
+  for(const attr of ATTRS){const value=el.getAttribute(attr);if(value){const translated=translateText(value);if(translated!==value)el.setAttribute(attr,translated);}}
   if(el.shadowRoot){
    translateNode(el.shadowRoot);
    try{textObserver.observe(el.shadowRoot,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:ATTRS});}catch{}
