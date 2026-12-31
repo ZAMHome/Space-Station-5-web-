@@ -240,18 +240,59 @@ function browserLanguage(){
  const normalized=candidates.map(normalizeLanguage).filter(Boolean);
  return normalized.includes("ru")?"ru":normalized[0]||"en";
 }
+let compatibility={status:"checking",label:"Совместимость: проверка содержимого языковых файлов…"};
+let compatibilityCheck=null;
 function inspectCompatibility(){
- const names=[...new Set(performance.getEntriesByType("resource").map(entry=>{
-  try{return new URL(entry.name,location.href).pathname.split("/").pop();}catch{return"";}
- }).filter(name=>keyboardSite?/^index-[^/]+\.js$/i.test(name):/^i18n-[^/]+\.js$/i.test(name)))];
+ if(compatibilityCheck)return compatibility;
  const expected=keyboardSite?EXPECTED_KEYBOARD:EXPECTED_I18N;
- if(expected.every(name=>names.includes(name)))return{status:"compatible",label:"Совместимость: текущая версия поддерживается."};
- if(names.length>0&&(names.length>=expected.length||document.readyState==="complete"))
-  return{status:"changed",label:"Обнаружены новые языковые файлы Flydigi. Может потребоваться обновление расширения."};
- if(document.readyState==="complete")return{status:"unknown",label:"Не удалось определить языковые файлы сайта. Проверьте работу переводов."};
- return{status:"checking",label:"Совместимость: проверка языковых файлов…"};
+ const entries=performance.getEntriesByType("resource").map(entry=>{
+  try{
+   const url=new URL(entry.name,location.href);
+   const name=url.pathname.split("/").pop();
+   return {url:url.href,name};
+  }catch{return null;}
+ }).filter(Boolean).filter(item=>keyboardSite?/^index-[^/]+\\.js$/i.test(item.name):/^i18n-[^/]+\\.js$/i.test(item.name));
+ const resources=[...new Map(entries.map(item=>[item.url,item])).values()];
+ if(resources.length<expected.length){
+  if(document.readyState==="complete"){
+   compatibility={status:"unknown",label:"Не удалось определить языковые файлы сайта. Проверьте работу переводов."};
+  }
+  return compatibility;
+ }
+ compatibilityCheck=(async()=>{
+  try{
+   if(!crypto.subtle)throw new Error("Web Crypto недоступен");
+   const fingerprints=[];
+   for(const resource of resources){
+    const response=await fetch(resource.url,{credentials:"same-origin",cache:"force-cache"});
+    if(!response.ok)throw new Error("Не удалось прочитать языковой файл");
+    const bytes=await response.arrayBuffer();
+    const digest=await crypto.subtle.digest("SHA-256",bytes);
+    const hash=[...new Uint8Array(digest)].map(byte=>byte.toString(16).padStart(2,"0")).join("");
+    fingerprints.push([resource.name,hash]);
+   }
+   fingerprints.sort((a,b)=>a[0].localeCompare(b[0]));
+   const storageKey="flydigi.ru-extension.content-fingerprint."+location.hostname;
+   const current=JSON.stringify(fingerprints);
+   let previous=null;
+   try{previous=localStorage.getItem(storageKey);}catch{}
+   if(previous===null){
+    try{localStorage.setItem(storageKey,current);}catch{}
+    compatibility={status:"compatible",label:"Содержимое языковых файлов проверено. Контрольная точка сохранена."};
+   }else if(previous!==current){
+    try{localStorage.setItem(storageKey,current);}catch{}
+    compatibility={status:"changed",label:"Изменилось содержимое языковых файлов Flydigi. Проверьте обновление переводов расширения."};
+   }else{
+    compatibility={status:"compatible",label:"Совместимость: содержимое языковых файлов не изменилось."};
+   }
+  }catch{
+   compatibility={status:"unknown",label:"Не удалось проверить содержимое языковых файлов. Перевод продолжает работать."};
+  }
+  return compatibility;
+ })();
+ return compatibility;
 }
-let compatibility=inspectCompatibility();
+inspectCompatibility();
 function state(){
  const detected=browserLanguage();
  let language=detected,original=detected,mode="auto";
