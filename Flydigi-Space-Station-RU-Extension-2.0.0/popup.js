@@ -1,4 +1,8 @@
 const statusEl=document.getElementById("status"),compatEl=document.getElementById("compatibility"),button=document.getElementById("toggle");
+const APP_URLS={
+ space:"https://space_station.flydigi.com/",
+ keyboard:"https://keyboard.flydigi.com/"
+};
 function show(s){
  const siteName=s.site==="keyboard"?"Flydigi Keyboard":"Flydigi Space Station 5";
  statusEl.textContent=s.mode==="auto"?(s.russian?"Русский выбран автоматически.":`Язык выбран автоматически: ${s.language}.`):(s.russian?"Сейчас включён русский язык.":`Исходный язык: ${s.language}.`);
@@ -9,6 +13,17 @@ function show(s){
  button.disabled=false;
  button.title=siteName;
 }
+function openAsApp(url){
+ chrome.windows.create({url,type:"popup",width:1440,height:960,focused:true},win=>{
+  if(chrome.runtime.lastError){
+   statusEl.textContent="Не удалось открыть отдельное окно: "+chrome.runtime.lastError.message;
+  }else if(!win){
+   statusEl.textContent="Браузер не смог создать отдельное окно.";
+  }
+ });
+}
+document.getElementById("open-space").addEventListener("click",()=>openAsApp(APP_URLS.space));
+document.getElementById("open-keyboard").addEventListener("click",()=>openAsApp(APP_URLS.keyboard));
 chrome.tabs.query({active:true,currentWindow:true},tabs=>{
  const tab=tabs&&tabs[0];
  const valid=tab?.url&&(tab.url.startsWith("https://space_station.flydigi.com/")||tab.url.startsWith("https://keyboard.flydigi.com/"));
@@ -29,7 +44,7 @@ chrome.tabs.query({active:true,currentWindow:true},tabs=>{
 button.addEventListener("click",()=>{
  button.disabled=true;
  chrome.tabs.query({active:true,currentWindow:true},tabs=>{
-  const tab=tabs&&tabs[0];if(!tab)return;
+  const tab=tabs&&tabs[0];if(!tab){button.disabled=false;return;}
   chrome.tabs.sendMessage(tab.id,{type:"toggle"},response=>{
    if(chrome.runtime.lastError||!response?.ok){
     statusEl.textContent="Не удалось переключить язык. Обновите страницу.";
