@@ -269,9 +269,9 @@ function inspectCompatibility(){
     const bytes=await response.arrayBuffer();
     const digest=await crypto.subtle.digest("SHA-256",bytes);
     const hash=[...new Uint8Array(digest)].map(byte=>byte.toString(16).padStart(2,"0")).join("");
-    fingerprints.push([resource.name,hash]);
+    fingerprints.push(hash);
    }
-   fingerprints.sort((a,b)=>a[0].localeCompare(b[0]));
+   fingerprints.sort();
    const storageKey="flydigi.ru-extension.content-fingerprint."+location.hostname;
    const current=JSON.stringify(fingerprints);
    let previous=null;
