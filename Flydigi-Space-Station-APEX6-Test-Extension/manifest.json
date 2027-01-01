@@ -5,7 +5,8 @@
   "description": "Тестовая сборка русской локализации с перенаправлением проверки прошивок APEX 6 на тестовый API Flydigi.",
   "permissions": [
     "storage",
-    "declarativeNetRequestWithHostAccess"
+    "declarativeNetRequestWithHostAccess",
+    "windows"
   ],
   "host_permissions": [
     "https://space_station.flydigi.com/*",
