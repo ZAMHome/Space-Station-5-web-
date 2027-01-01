@@ -17,6 +17,7 @@
     if (!message || message.channel !== CHANNEL) return;
     if (message.type === "SETTINGS") {
       settings = {enabled:!!message.enabled,appVersion:String(message.appVersion || "5.1.0.12")};
+      console.info("[ZAMHome APEX6] Настройки перехвата:", settings.enabled ? "ВКЛЮЧЕН" : "выключен");
     } else if (message.type === "PROXY_RESPONSE") {
       const entry = pending.get(message.id);
       if (!entry) return;
@@ -36,7 +37,7 @@
     if (typeof body !== "string") return null;
     try {
       const data = JSON.parse(body);
-      if (String(data.device_code || "").toLowerCase() !== "k6" || String(data.device_id || "") !== "149") return null;
+      if (String(data.device_code || "").toLowerCase() !== "k6") return null;
       return data;
     } catch { return null; }
   }
@@ -69,6 +70,7 @@
     }
     const target = parseTarget(requestUrl, method, body);
     if (!target) return originalFetch(input, init);
+    console.info("[ZAMHome APEX6] Перехвачен fetch проверки прошивки:", requestUrl);
     const result = await sendToTestServer(body,target);
     if (!result?.ok) throw new TypeError(result?.error || "Не удалось выполнить запрос к тестовому серверу.");
     const headers = new Headers(result.headers || {});
@@ -100,6 +102,7 @@
     const meta = xhrMeta.get(this);
     const target = meta && parseTarget(meta.url,meta.method,body);
     if (!target) return nativeSend.call(this,body);
+    console.info("[ZAMHome APEX6] Перехвачен XHR проверки прошивки:", meta.url);
 
     const xhr = this;
     let state = 1, status = 0, statusText = "", responseText = "", responseUrl = "";
