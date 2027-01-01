@@ -4,7 +4,7 @@ const APP_URLS={space:"https://space_station.flydigi.com/",keyboard:"https://key
 let testEnabled=false;
 function show(s){
  const siteName=s.site==="keyboard"?"Flydigi Keyboard":"Flydigi Space Station 5";
- statusEl.textContent=s.mode==="auto"?(s.russian?"Русский выбран автоматически.":\`Язык выбран автоматически: \${s.language}.\`):(s.russian?"Сейчас включён русский язык.":\`Исходный язык: \${s.language}.\`);
+ statusEl.textContent=s.mode==="auto"?(s.russian?"Русский выбран автоматически.":`Язык выбран автоматически: ${s.language}.`):(s.russian?"Сейчас включён русский язык.":`Исходный язык: ${s.language}.`);
  const c=s.compatibility||{};
  compatEl.textContent=c.label||"Совместимость: нет данных.";
  compatEl.dataset.state=c.status||"checking";
