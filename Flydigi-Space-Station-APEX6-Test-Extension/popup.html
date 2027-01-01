@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flydigi APEX 6 Test</title>
+<style>
+body{font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;width:320px;margin:0;padding:16px;color:#202124}
+h1{font-size:16px;margin:0 0 8px}
+h2{font-size:13px;margin:16px 0 8px;color:#5f6368}
+#status{color:#5f6368;margin:0 0 8px}
+#compatibility{font-size:12px;color:#5f6368;margin:0 0 14px}
+#compatibility[data-state="changed"]{color:#b45309}
+#compatibility[data-state="compatible"]{color:#15803d}
+button{width:100%;border:0;border-radius:8px;padding:10px 12px;background:#2563eb;color:#fff;font-weight:600;cursor:pointer;text-align:left}
+button:disabled{opacity:.55;cursor:default}
+.app-button{display:flex;align-items:center;justify-content:space-between;margin:7px 0;background:#eef2ff;color:#1e40af}
+.app-button span{font-size:11px;font-weight:400;color:#475569}
+#toggle{margin-top:4px;text-align:center}
+#test-panel{border:1px solid #f59e0b;border-radius:9px;padding:10px;margin-top:16px;background:#fffbeb}
+#test-panel h2{margin:0 0 6px;color:#92400e}
+#test-note{font-size:11px;color:#78350f;margin:0 0 8px}
+#app-version{box-sizing:border-box;width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:6px;margin:3px 0 8px}
+#test-toggle{background:#b45309;text-align:center}
+#test-toggle.active{background:#15803d}
+#test-status{font-size:11px;color:#78350f;margin:8px 0 0}
+#hint{font-size:12px;color:#777;margin:12px 0 0}
+</style>
+</head>
+<body>
+<h1>Flydigi Space Station 5</h1>
+<p id="status">Проверка языка…</p>
+<p id="compatibility">Проверка совместимости…</p>
+<button id="toggle" disabled>Загрузка…</button>
+<div id="test-panel">
+  <h2>Тестовый сервер прошивок · APEX 6</h2>
+  <p id="test-note">Перенаправляет только запрос устройства k6 / ID 149. Остальные устройства не затрагиваются.</p>
+  <label for="app-version">Версия приложения (заголовок appversion)</label>
+  <input id="app-version" type="text" value="5.1.0.12" spellcheck="false">
+  <button id="test-toggle">Включить тестовый сервер</button>
+  <p id="test-status">Тестовый сервер выключен. Штатный API используется без изменений.</p>
+</div>
+<h2>Запустить в отдельном окне</h2>
+<button class="app-button" id="open-space">Space Station <span>Открыть как приложение ↗</span></button>
+<button class="app-button" id="open-keyboard">Keyboard <span>Открыть как приложение ↗</span></button>
+<p id="hint">Тестовый режим действует только на проверку прошивки APEX 6 (k6 / 149). Перед проверкой убедитесь, что подключён нужный контроллер.</p>
+<script src="popup.js"></script>
+</body>
+</html>

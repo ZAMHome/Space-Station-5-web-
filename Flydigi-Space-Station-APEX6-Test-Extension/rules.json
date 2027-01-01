@@ -1,0 +1,21 @@
+[
+  {
+    "id": 3,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "extensionPath": "/patched/keyboard-index.js"
+      }
+    },
+    "condition": {
+      "regexFilter": "^https://keyboard\\.flydigi\\.com/assets/index-BBTFRQvA\\.js$",
+      "resourceTypes": [
+        "script"
+      ],
+      "requestMethods": [
+        "get"
+      ]
+    }
+  }
+]

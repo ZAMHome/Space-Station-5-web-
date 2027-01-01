@@ -1,0 +1,67 @@
+{
+  "manifest_version": 3,
+  "name": "Flydigi Space Station 5 — APEX 6 Test API",
+  "version": "0.1.0",
+  "description": "Тестовая сборка русской локализации с перенаправлением проверки прошивок APEX 6 на тестовый API Flydigi.",
+  "permissions": [
+    "storage",
+    "declarativeNetRequestWithHostAccess"
+  ],
+  "host_permissions": [
+    "https://space_station.flydigi.com/*",
+    "https://keyboard.flydigi.com/*",
+    "https://testapi.flydigi.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "fss5_ru",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "patched/i18n-runtime.js",
+        "patched/i18n-controller.js",
+        "patched/keyboard-index.js"
+      ],
+      "matches": [
+        "https://space_station.flydigi.com/*",
+        "https://keyboard.flydigi.com/*"
+      ]
+    }
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://space_station.flydigi.com/*",
+        "https://keyboard.flydigi.com/*"
+      ],
+      "js": [
+        "content.js",
+        "bridge.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://space_station.flydigi.com/*"
+      ],
+      "js": [
+        "request-interceptor.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    }
+  ],
+  "action": {
+    "default_title": "Flydigi RU / APEX 6 Test API",
+    "default_popup": "popup.html"
+  }
+}

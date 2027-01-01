@@ -1,0 +1,4 @@
+Версия тестовой сборки: 0.1.0
+Ветка: fss5-apex6-test-api
+Цель: APEX 6 (device_code=k6, device_id=149)
+Тестовый API: https://testapi.flydigi.com/pc/Update/firmware
