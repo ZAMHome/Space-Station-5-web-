@@ -4,8 +4,7 @@ const SPACE_ORIGIN = "https://space_station.flydigi.com";
 function isApex6Payload(bodyText) {
   try {
     const data = JSON.parse(bodyText);
-    return String(data.device_code || "").toLowerCase() === "k6" &&
-      String(data.device_id || "") === "149";
+    return String(data.device_code || "").toLowerCase() === "k6";
   } catch {
     return false;
   }
