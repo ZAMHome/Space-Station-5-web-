@@ -53,6 +53,10 @@
     }
   });
 
+  if (window.__ZAMHOME_FSS5_APEX6_INTERCEPTOR__) {
+    window.postMessage({channel:CHANNEL,type:"READY"},location.origin);
+  }
+
   chrome.runtime.onMessage.addListener(message => {
     if (message?.type !== "set-apex6-test-mode") return;
     settings = {enabled:!!message.enabled, appVersion:message.appVersion || "5.1.0.12"};
